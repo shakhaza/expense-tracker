@@ -9,4 +9,7 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     // The query is built from the method name
     boolean existsByNameIgnoreCase(String name);
+
+    // The same check for renaming: the category with this id is not counted
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }

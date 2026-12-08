@@ -124,20 +124,7 @@ function showCategories(categories) {
         option.textContent = category.name;
         categorySelect.append(option);
 
-        const name = document.createElement("span");
-        name.textContent = category.name;
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "danger small";
-        deleteButton.setAttribute("aria-label", "Delete category " + category.name);
-        deleteButton.addEventListener("click", function () {
-            deleteCategory(category);
-        });
-
-        const item = document.createElement("li");
-        item.append(name, deleteButton);
-        categoryList.append(item);
+        categoryList.append(createCategoryItem(category));
     }
 
     // Keep the category that was chosen in the form before the list was rebuilt
@@ -145,6 +132,110 @@ function showCategories(categories) {
     if (categorySelect.selectedIndex === -1) {
         categorySelect.value = "";
     }
+}
+
+// Creates a small button with a click handler
+function createButton(text, className, label, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.className = className;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", onClick);
+    return button;
+}
+
+// One row of the category list: the name and the "Rename" and "Delete" buttons
+function createCategoryItem(category) {
+    const item = document.createElement("li");
+
+    const name = document.createElement("span");
+    name.textContent = category.name;
+
+    const renameButton = createButton("Rename", "secondary small", "Rename category " + category.name,
+        function () {
+            startRenaming(item, category);
+        });
+    const deleteButton = createButton("Delete", "danger small", "Delete category " + category.name,
+        function () {
+            deleteCategory(category);
+        });
+
+    const actions = document.createElement("div");
+    actions.className = "category-actions";
+    actions.append(renameButton, deleteButton);
+
+    item.append(name, actions);
+    return item;
+}
+
+// Replaces the row with a text field for the new name and the "Save" and "Cancel" buttons
+function startRenaming(item, category) {
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.maxLength = 50;
+    nameInput.value = category.name;
+    nameInput.setAttribute("aria-label", "New name for category " + category.name);
+
+    function save() {
+        renameCategory(item, category, nameInput.value);
+    }
+
+    function cancel() {
+        item.replaceWith(createCategoryItem(category));
+    }
+
+    // Enter saves, Escape cancels
+    nameInput.addEventListener("keydown", function (keyEvent) {
+        if (keyEvent.key === "Enter") {
+            keyEvent.preventDefault();
+            save();
+        } else if (keyEvent.key === "Escape") {
+            cancel();
+        }
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "category-actions";
+    actions.append(
+        createButton("Save", "small", "Save the new name of category " + category.name, save),
+        createButton("Cancel", "secondary small", "Cancel renaming category " + category.name, cancel)
+    );
+
+    item.textContent = "";
+    item.append(nameInput, actions);
+    nameInput.focus();
+    nameInput.select();
+}
+
+// PUT /api/categories/{id}
+async function renameCategory(item, category, newName) {
+    const name = newName.trim();
+    if (name === "") {
+        showMessage("Please enter a category name.", true);
+        return;
+    }
+    if (name === category.name) {
+        // Nothing changed: just close the text field
+        item.replaceWith(createCategoryItem(category));
+        return;
+    }
+
+    const url = CATEGORIES_URL + "/" + encodeURIComponent(category.id);
+    const response = await sendRequest(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name })
+    });
+    if (response === null) {
+        return; // the text field stays open, so the name can be corrected
+    }
+
+    showMessage("Category renamed.", false);
+    // The table and the chart also show category names, so they are loaded again
+    await loadCategories();
+    await loadExpenses();
+    await loadSummary();
 }
 
 // POST /api/categories

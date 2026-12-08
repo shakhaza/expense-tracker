@@ -52,6 +52,18 @@ public class CategoryService {
         return categoryRepository.save(category); // the database generates the id
     }
 
+    // Checks the new name against the other categories only,
+    // so a category can be renamed from "food" to "Food"
+    public boolean nameExistsForOther(String name, Long id) {
+        return categoryRepository.existsByNameIgnoreCaseAndIdNot(name.trim(), id);
+    }
+
+    // Renames the category. Expenses keep their category_id, so they show the new name.
+    public Category update(Category category, CategoryRequest request) {
+        category.setName(request.name().trim());
+        return categoryRepository.save(category);
+    }
+
     // A category that is used by expenses cannot be deleted because of the foreign key
     public boolean hasExpenses(Long id) {
         return expenseRepository.existsByCategoryId(id);

@@ -190,6 +190,21 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/* The buttons of a category stay together on the right */
+.category-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+}
+
+/* Text field for the new name while a category is renamed */
+#category-list li input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 15px;
+}
+
 /* Table of expenses */
 
 .table-wrapper {

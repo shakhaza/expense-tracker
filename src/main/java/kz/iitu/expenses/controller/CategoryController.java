@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -46,6 +47,24 @@ public class CategoryController {
         }
         Category created = categoryService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created); // 201
+    }
+
+    // PUT /api/categories/1 - renames a category
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updateCategory(@PathVariable Long id, @RequestBody CategoryRequest request) {
+        String error = categoryService.validate(request);
+        if (error != null) {
+            return error(HttpStatus.BAD_REQUEST, error); // 400
+        }
+        Category category = categoryService.getById(id);
+        if (category == null) {
+            return error(HttpStatus.NOT_FOUND, "Category with id " + id + " not found"); // 404
+        }
+        if (categoryService.nameExistsForOther(request.name(), id)) {
+            return error(HttpStatus.CONFLICT, "Category with this name already exists"); // 409
+        }
+        Category updated = categoryService.update(category, request);
+        return ResponseEntity.ok(updated); // 200
     }
 
     // DELETE /api/categories/1

@@ -143,6 +143,7 @@ Categories:
 |--------|-----|--------------|--------------|
 | GET | `/api/categories` | Returns all categories | 200 |
 | POST | `/api/categories` | Creates a category | 201, 400, 409 (name already exists) |
+| PUT | `/api/categories/{id}` | Renames a category | 200, 400, 404, 409 (name already exists) |
 | DELETE | `/api/categories/{id}` | Deletes a category | 204, 404, 409 (category has expenses) |
 
 Errors are returned as JSON with a message, for example
@@ -150,7 +151,7 @@ Errors are returned as JSON with a message, for example
 
 ### Sample requests
 
-`POST /api/categories`
+`POST /api/categories` (the same body is used for `PUT /api/categories/1`)
 
 ```json
 { "name": "Food" }
