@@ -1,0 +1,9 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+.vscode/
+
+# Local database settings with the real username and password
+docker.local.env

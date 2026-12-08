@@ -1,0 +1,263 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Elements with the "hidden" attribute stay hidden even if they have their own display style */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+    background: #f3f4f6;
+}
+
+header {
+    padding: 24px 16px;
+    text-align: center;
+    color: white;
+    background: #065f46;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Two columns: forms on the left, summary and table on the right */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 16px;
+    align-items: start;
+}
+
+/* Lets a column become narrower than its content, so a wide table scrolls inside its section */
+.layout > div {
+    min-width: 0;
+}
+
+/* One column on small screens */
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+section {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+h3 {
+    margin: 16px 0 8px;
+    font-size: 16px;
+}
+
+/* Forms */
+
+.field {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    color: inherit;
+    background: white;
+    border: 1px solid #6b7280;
+    border-radius: 4px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 15px;
+    color: white;
+    background: #047857;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #065f46;
+}
+
+button.secondary {
+    color: #1f2937;
+    background: #e5e7eb;
+}
+
+button.secondary:hover {
+    background: #d1d5db;
+}
+
+button.danger {
+    background: #b91c1c;
+}
+
+button.danger:hover {
+    background: #991b1b;
+}
+
+button.small {
+    padding: 4px 10px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 1px;
+}
+
+/* Messages. The message stays visible at the top while the page is scrolled. */
+
+#message {
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 4px;
+}
+
+#message:empty {
+    display: none;
+}
+
+#message.success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #166534;
+}
+
+#message.error {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #991b1b;
+}
+
+/* Categories */
+
+#category-list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#category-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-wrap: anywhere;
+}
+
+/* Table of expenses */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background: #f9fafb;
+}
+
+.amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* The date and the buttons stay on one line */
+td:first-child,
+td.actions {
+    white-space: nowrap;
+}
+
+td.actions button {
+    margin-right: 4px;
+}
+
+/* Chart: spending by category */
+
+#chart {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#chart li {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.bar-track {
+    height: 18px;
+    background: #e5e7eb;
+    border-radius: 4px;
+}
+
+.bar {
+    height: 18px;
+    background: #047857;
+    border-radius: 4px;
+}
+
+.value {
+    min-width: 170px;
+    text-align: right;
+    white-space: nowrap;
+}
