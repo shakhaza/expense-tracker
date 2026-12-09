@@ -1,3 +1,18 @@
+/* Colors used on the page */
+:root {
+    --ink: #1c2b27;         /* main text */
+    --muted: #5d6e68;       /* secondary text */
+    --paper: #edf1ee;       /* page background */
+    --card: #ffffff;        /* sections */
+    --line: #d7dfda;        /* borders */
+    --green: #0f6b4f;       /* main color: header, buttons, bars */
+    --green-dark: #0a5039;
+    --green-soft: #e3efe9;  /* bar track, light buttons */
+    --red: #b3261e;
+    --red-soft: #fbe9e7;
+    --focus: #e0a100;       /* keyboard focus outline */
+}
+
 * {
     box-sizing: border-box;
 }
@@ -9,38 +24,44 @@
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 16px;
     line-height: 1.5;
-    color: #1f2937;
-    background: #f3f4f6;
+    color: var(--ink);
+    background: var(--paper);
 }
 
+/* Header: the text is aligned with the content below it */
 header {
-    padding: 24px 16px;
-    text-align: center;
+    padding: 32px max(16px, calc((100% - 1100px) / 2 + 16px)) 36px;
     color: white;
-    background: #065f46;
+    background: var(--green);
 }
 
 header h1 {
     margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 header p {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
+    color: #cfe6dc;
 }
 
 main {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 24px 16px 40px;
 }
 
 /* Two columns: forms on the left, summary and table on the right */
 .layout {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    column-gap: 16px;
+    grid-template-columns: minmax(280px, 1fr) 2fr;
+    column-gap: 20px; /* the space between rows comes from the margin of each section */
     align-items: start;
 }
 
@@ -50,52 +71,62 @@ main {
 }
 
 /* One column on small screens */
-@media (max-width: 800px) {
+@media (max-width: 860px) {
     .layout {
         grid-template-columns: 1fr;
     }
 }
 
 section {
-    margin-bottom: 16px;
-    padding: 16px;
-    background: white;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
 }
 
 h2 {
-    margin: 0 0 12px;
-    font-size: 20px;
+    margin: 0 0 16px;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
 }
 
 h3 {
-    margin: 16px 0 8px;
-    font-size: 16px;
+    margin: 20px 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-/* Forms */
+/* ---------- Forms ---------- */
 
 .field {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 label {
     display: block;
-    margin-bottom: 4px;
-    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 input,
 select {
     width: 100%;
-    padding: 8px;
-    font-size: 16px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
     font-family: inherit;
     color: inherit;
     background: white;
-    border: 1px solid #6b7280;
-    border-radius: 4px;
+    border: 1px solid #b9c5bf;
+    border-radius: 6px;
+}
+
+input::placeholder {
+    color: #94a39d;
 }
 
 .buttons {
@@ -104,56 +135,65 @@ select {
 }
 
 button {
-    padding: 8px 16px;
+    height: 40px;
+    padding: 0 18px;
     font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
     color: white;
-    background: #047857;
+    background: var(--green);
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #065f46;
+    background: var(--green-dark);
 }
 
 button.secondary {
-    color: #1f2937;
-    background: #e5e7eb;
+    color: var(--green-dark);
+    background: var(--green-soft);
 }
 
 button.secondary:hover {
-    background: #d1d5db;
+    background: #cfe3d9;
 }
 
 button.danger {
-    background: #b91c1c;
+    color: var(--red);
+    background: var(--red-soft);
 }
 
 button.danger:hover {
-    background: #991b1b;
+    color: white;
+    background: var(--red);
 }
 
 button.small {
-    padding: 4px 10px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 14px;
 }
 
 input:focus,
 select:focus,
 button:focus-visible {
-    outline: 3px solid #f59e0b;
+    outline: 3px solid var(--focus);
     outline-offset: 1px;
 }
 
-/* Messages. The message stays visible at the top while the page is scrolled. */
+/* ---------- Messages ---------- */
 
+/* The message stays visible at the top while the page is scrolled */
 #message {
     position: sticky;
     top: 8px;
     z-index: 1;
-    margin: 0 0 16px;
+    margin: 0 0 20px;
     padding: 10px 14px;
-    border-radius: 4px;
+    font-weight: 500;
+    border-radius: 6px;
 }
 
 #message:empty {
@@ -161,23 +201,32 @@ button:focus-visible {
 }
 
 #message.success {
-    color: #166534;
-    background: #dcfce7;
-    border: 1px solid #166534;
+    color: #14532d;
+    background: #dcf3e4;
+    border: 1px solid #9ccfb0;
 }
 
 #message.error {
-    color: #991b1b;
-    background: #fee2e2;
-    border: 1px solid #991b1b;
+    color: #8c1d18;
+    background: var(--red-soft);
+    border: 1px solid #e8b4ae;
 }
 
-/* Categories */
+/* Text shown when a list is empty */
+#categories-empty,
+#chart-empty,
+#expenses-empty {
+    margin: 12px 0 0;
+    color: var(--muted);
+}
+
+/* ---------- Categories ---------- */
 
 #category-list {
     margin: 16px 0 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--line);
 }
 
 #category-list li {
@@ -185,8 +234,9 @@ button:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 6px 0;
-    border-bottom: 1px solid #e5e7eb;
+    min-height: 48px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
     overflow-wrap: anywhere;
 }
 
@@ -194,52 +244,46 @@ button:focus-visible {
 .category-actions {
     display: flex;
     flex-shrink: 0;
-    gap: 4px;
+    gap: 6px;
 }
 
 /* Text field for the new name while a category is renamed */
 #category-list li input {
     flex: 1;
     min-width: 0;
-    padding: 4px 8px;
+    height: 32px;
+    padding: 0 10px;
     font-size: 15px;
 }
 
-/* Table of expenses */
+/* ---------- Summary ---------- */
 
-.table-wrapper {
-    overflow-x: auto;
+/* The total amount is the largest number on the page */
+.total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+    row-gap: 2px;
 }
 
-table {
+.total-label {
     width: 100%;
-    border-collapse: collapse;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-th,
-td {
-    padding: 8px;
-    text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+#total-amount {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--green-dark);
+    font-variant-numeric: tabular-nums;
 }
 
-th {
-    background: #f9fafb;
-}
-
-.amount {
-    text-align: right;
-    white-space: nowrap;
-}
-
-/* The date and the buttons stay on one line */
-td:first-child,
-td.actions {
-    white-space: nowrap;
-}
-
-td.actions button {
-    margin-right: 4px;
+.total-count {
+    color: var(--muted);
 }
 
 /* Chart: spending by category */
@@ -252,27 +296,99 @@ td.actions button {
 
 #chart li {
     display: grid;
-    grid-template-columns: 1fr 2fr auto;
-    gap: 8px;
+    grid-template-columns: minmax(80px, 1fr) 2fr auto;
+    gap: 12px;
     align-items: center;
-    margin-bottom: 6px;
+    padding: 6px 0;
     overflow-wrap: anywhere;
 }
 
 .bar-track {
-    height: 18px;
-    background: #e5e7eb;
-    border-radius: 4px;
+    height: 12px;
+    background: var(--green-soft);
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .bar {
-    height: 18px;
-    background: #047857;
-    border-radius: 4px;
+    height: 100%;
+    min-width: 4px;
+    background: var(--green);
+    border-radius: 6px;
 }
 
 .value {
     min-width: 170px;
     text-align: right;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* On narrow screens the bar goes under the category name */
+@media (max-width: 560px) {
+    #chart li {
+        grid-template-columns: 1fr auto;
+    }
+
+    .bar-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .value {
+        min-width: 0;
+    }
+}
+
+/* ---------- Table of expenses ---------- */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.amount {
+    font-weight: 600;
+}
+
+/* The date and the buttons stay on one line */
+td:first-child,
+td.actions {
+    white-space: nowrap;
+}
+
+td.actions {
+    text-align: right;
+}
+
+td.actions button + button {
+    margin-left: 6px;
 }
